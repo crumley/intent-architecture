@@ -78,9 +78,10 @@ its intent filled in.
 ## This repo's own gate
 
 Markdown here is held to the same bar the template ships: `mise run fmt` formats (dprint),
-`mise run check` verifies formatting and links (dprint + lychee), and CI additionally proves the
-template's own gate is green from a cold checkout (`mise run template-check`). There is no code
-toolchain at the root. See [`mise.toml`](mise.toml).
+`mise run check` verifies formatting and links (dprint + lychee) and that each skill's front-matter
+`description` parses to at most the 1024 characters harnesses accept (yq), and CI additionally
+proves the template's own gate is green from a cold checkout (`mise run template-check`). There is
+no code toolchain at the root. See [`mise.toml`](mise.toml).
 
 ## License
 
