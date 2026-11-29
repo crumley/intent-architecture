@@ -1,5 +1,6 @@
 # CI runs the same gates a developer runs locally:
-#   mise run check            — this repo's Markdown gate (dprint + lychee)
+#   mise run check            — this repo's Markdown gate (dprint + lychee) and
+#                               skill description length (yq)
 #   mise run check (template) — the template's full gate, proving it is green
 #                               from a cold checkout for anyone who copies it.
 #

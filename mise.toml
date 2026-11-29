@@ -1,14 +1,15 @@
 # Toolchain + tasks for this repo (mise). The root is Markdown only — no code
-# toolchain; the template under template/ carries its own mise.toml and gate, run
+# toolchain (yq reads the skills' YAML front matter); the template under template/ carries its own mise.toml and gate, run
 # from here by template-check.
 #
-#   mise install     # provision the pinned tools (dprint, lychee)
+#   mise install     # provision the pinned tools (dprint, lychee, yq)
 #   mise run fmt     # format all Markdown in place
 #   mise run check   # the no-writes gate — exactly what CI runs
 
 [tools]
 dprint = "0.54.0"
 lychee = "0.24.2"
+yq = "4.54.3"
 
 [tasks.fmt]
 description = "Format Markdown in place (dprint)"
@@ -22,9 +23,26 @@ run = "dprint check"
 description = "Check Markdown links offline (lychee)"
 run = "lychee ."
 
+[tasks.skill-meta]
+description = "Fail if a skill's front-matter description parses to over 1024 characters (yq)"
+# The limit harnesses enforce on skill metadata, counted in characters as parsed:
+# a folded scalar's line breaks become spaces. split("") counts characters where
+# yq's own length counts bytes.
+run = """
+status=0
+for f in .agents/skills/*/SKILL.md; do
+  n=$(yq --front-matter=extract '.description | split("") | length' "$f") || { status=1; continue; }
+  if [ "$n" -gt 1024 ]; then
+    echo "$f: description is $n characters; the limit is 1024" >&2
+    status=1
+  fi
+done
+exit $status
+"""
+
 [tasks.check]
-description = "The full gate, no writes: lint + links (CI runs exactly this)"
-depends = ["lint", "links"]
+description = "The full gate, no writes: lint + links + skill metadata (CI runs exactly this)"
+depends = ["lint", "links", "skill-meta"]
 
 [tasks.template-check]
 description = "Prove the template's own gate is green from a cold copy"

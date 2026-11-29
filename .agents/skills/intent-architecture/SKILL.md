@@ -1,18 +1,15 @@
 ---
 name: intent-architecture
 description: >-
-  Establish, bootstrap, or refactor any repository into the intent-governed four-leg structure —
-  a durable `intent/` tree (vision, principles, glossary, concepts, subsystem contracts) that
-  governs `design/` (the how + the chronological record of building it — design entries and ADRs),
-  `src/` (code), and `test/` (tests). Use when asked to set up this layout, start a brand-new
-  repository with it (scaffolds from the companion getting-started template, including its pinned
-  Markdown check gate), migrate an existing repo into it, extract intent (the durable what & why)
-  from existing docs and code, or explain the rules, directory/file structure, file sections,
-  AGENTS.md, and per-level READMEs that govern it — including the optional build-record disciplines:
-  the intent-feedback adjudication lifecycle and the delivery shape for agent-built entries. Also use
-  to review a repository's intent with the human — work through open intent feedback, open questions,
-  and undecided decisions, or a branch's intent and design changes before it merges — in Markup's
-  local review page (needs the markup skill). General-purpose: contains no project-specific content.
+  Establish, bootstrap, or refactor any repository into the intent-governed four-leg structure — a
+  durable `intent/` tree (the what & why) that governs `design/` (the how, and the record of
+  building it), `src/`, and `test/`. Use when asked to set up this layout, start a brand-new
+  repository with it (from the companion getting-started template and its Markdown check gate),
+  migrate an existing repo into it, extract intent from existing docs and code, or explain its
+  rules, structure, and optional build-record disciplines. Also use to review a repository's intent
+  with the human in Markup's local review page (needs the markup skill): open intent feedback, open
+  questions, undecided decisions, or a branch's intent and design changes before it merges.
+  General-purpose: contains no project-specific content.
 ---
 
 # Intent-governed architecture (the four legs)
@@ -41,6 +38,18 @@ template (the four legs plus a pinned Markdown check gate) lives in the skill's 
 under [`template/`](https://github.com/crumley/intent-architecture/tree/main/template). For the
 human's side of the loop, intent review uses the companion
 [markup skill](https://github.com/crumley/markup) (see _When asked to review intent_, below).
+
+---
+
+## When to use it
+
+| Asked to …                                                                                                                             | Read                                                                                                                               |
+| -------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| Explain the layout: its rules, the directory and file structure, file sections, `AGENTS.md`, and the per-level READMEs                 | [The governing rules](#the-governing-rules-the-discipline), [the structure](#the-structure-at-a-glance), `references/structure.md` |
+| Start a brand-new repository with it, scaffolded from the template with its pinned Markdown check gate                                 | [Start a NEW repository](#when-asked-to-start-a-new-repository)                                                                    |
+| Migrate an existing repository, or extract its intent (the durable what & why) from existing docs and code                             | [Apply this to a repository](#when-asked-to-apply-this-to-a-repository)                                                            |
+| Adopt the optional build-record disciplines: the intent-feedback adjudication lifecycle and the delivery shape for agent-built entries | [The build record](#optional-the-build-record-the-delivery-shape-and-contribution-guidelines)                                      |
+| Review intent with the human: open intent feedback, open questions, undecided decisions, a branch's intent and design changes          | [Review intent](#when-asked-to-review-intent)                                                                                      |
 
 ---
 
