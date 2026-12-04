@@ -89,10 +89,11 @@ pull request that delivers the entry carries their run.
    `intent-feedback.md` and proceeds on a stated assumption — the intent change is left for human
    review. Each accepted change is its **own small intent-edit change** (its own branch and PR,
    never bundled into a build PR): kept separate, the adjudication stays reviewable and atomic, and
-   a build PR cannot smuggle intent changes past review. The human's **merge is the adjudication
-   act** — auditable in history, not in chat; on merge, the item gets its disposition appended. (One
-   exception: appending to a slice's own _Open questions_, or noting the build _resolved_ one, is
-   allowed and logged.)
+   a build PR cannot smuggle intent changes past review. The **merge, made by the human or on the
+   human's explicit direction for that PR, is the adjudication act** — the decision is the human's,
+   never the agent's, and auditable in history, not in chat; merging a build PR settles none of its
+   items. On merge, the item gets its disposition appended. (One exception: appending to a slice's
+   own _Open questions_, or noting the build _resolved_ one, is allowed and logged.)
 4. **Plural techniques converge through use.** When an entry realizes a mechanism the intent
    deliberately left open, it may build **more than one technique behind the same contract** — a
    universal baseline plus context-specific alternates. The entry names the candidates and the

@@ -237,8 +237,8 @@ Header line: `Layer: intent · subsystem (seam). The contract; design plans the 
 - **The rules that keep it honest** — Serves-intent; append/supersede, never overwrite (a cancelled
   entry keeps its number and record — a gap in the sequence is honest history); intent feedback, not
   silent rewrites of `intent/` (including how adjudication happens: each accepted change its own
-  small intent-edit PR, the human's merge as the adjudication act); plural techniques converge
-  through use.
+  small intent-edit PR, its merge — by the human or on the human's explicit direction — as the
+  adjudication act); plural techniques converge through use.
 - **Finding open intent feedback** — how to list the intent-feedback items still `pending` across
   entries (a grep over `design/*/`), and why this README keeps no hand-maintained index of them: it
   would be a second copy of state the entries already hold, and a cache nothing derives is a cache
@@ -378,9 +378,12 @@ so the inline shape is found wherever an entry keeps it.
 **How adjudication happens.** The friction is discussed with the owner, and each decision becomes
 its **own small intent-edit change** — its own branch and PR, **never bundled into a build PR**.
 Small separate PRs keep each adjudication reviewable and atomic; never bundling keeps a build PR
-from smuggling intent changes past review. The human's **merge is the adjudication act** — the
-decision is auditable in history rather than in chat. The build does not wait: it proceeds on the
-item's stated assumption, and on merge the item gets its disposition backlink.
+from smuggling intent changes past review. The **merge of that intent-edit PR, made by the human or
+on the human's explicit direction for it, is the adjudication act** — the decision is the human's,
+never the agent's, and auditable in history rather than in chat. Merging a build PR, on direction or
+not, settles none of the intent-feedback items it raised: they stay `pending` until their own intent
+edit merges. The build does not wait: it proceeds on the item's stated assumption, and on merge the
+item gets its disposition backlink.
 
 (Earlier versions of this structure used a separate `plan/` leg for scope/log/intent feedback plus
 ADRs; that **folds into `design/`** — the entry carries the build record, `design/decisions/`
@@ -447,7 +450,9 @@ optional like the rest of this section, scaled to fit:
   single-voice rule, §2). Adjudication rules against `intent/`, not against anyone's phrasing.
 - **Independent verification before the PR opens.** The orchestrating agent verifies the build
   itself — its own run of the gate, its own smoke test, a read of the entry — rather than relaying
-  the builder's report. Gated acts (merge, close) stay with the human.
+  the builder's report. An agent merges a pull request only on a human's explicit direction, given
+  for that pull request or that named batch. Approval of one does not carry to the next. Without it,
+  stop at the open pull request. Closing stays the human's unless delegated: a separate rule.
 - **The concurrency protocol.** Two PRs each green alone can make the main line red when both merge
   — **file-disjoint is not meaning-disjoint**. So: when entries are built concurrently, each PR's
   body **names its shared surfaces**; the second of any concurrently built pair merges only after a
