@@ -199,14 +199,16 @@ are **optional** — add them when they fit; omit them for an intent-only repo.
   commission (who asked, in what words) is delivery metadata that may inform the PR body but is
   never restated or attributed in the entry, since adjudication rules against `intent/`, not against
   anyone's phrasing; the orchestrating agent **verifies the build independently** (its own gate run,
-  its own smoke test, a read of the entry) before the PR opens; gated acts (merge, close) stay with
-  the human. Concurrent entries add a protocol, because two PRs each green alone can make the main
-  line red when both merge — **file-disjoint is not meaning-disjoint**: each PR's body names its
-  shared surfaces; the second of any concurrently built pair merges only after a rebase and a
-  combined gate; the main line's gate is verified after any merge of concurrent work; and entry
-  numbers are **reserved at commission time** so parallel builds don't collide on "next in sequence"
-  (a collision or renumbering, when one actually happens, is one line in the entry's context — never
-  a journal iteration — and a reserved number that never lands stays an honest gap). Finally,
+  its own smoke test, a read of the entry) before the PR opens; an agent merges a PR only on a
+  human's explicit direction, given for that PR or that named batch (approval of one does not carry
+  to the next; without it, stop at the open PR), and closing stays the human's unless delegated.
+  Concurrent entries add a protocol, because two PRs each green alone can make the main line red
+  when both merge — **file-disjoint is not meaning-disjoint**: each PR's body names its shared
+  surfaces; the second of any concurrently built pair merges only after a rebase and a combined
+  gate; the main line's gate is verified after any merge of concurrent work; and entry numbers are
+  **reserved at commission time** so parallel builds don't collide on "next in sequence" (a
+  collision or renumbering, when one actually happens, is one line in the entry's context — never a
+  journal iteration — and a reserved number that never lands stays an honest gap). Finally,
   **delivered means reachable**: a forge reporting "merged" is not proof the work reached the main
   line (a stacked PR can merge into a stale base and strand the work) — before an entry's Status
   moves to accepted, verify the merge commit is an ancestor of the main line

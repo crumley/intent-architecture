@@ -447,7 +447,9 @@ optional like the rest of this section, scaled to fit:
   single-voice rule, §2). Adjudication rules against `intent/`, not against anyone's phrasing.
 - **Independent verification before the PR opens.** The orchestrating agent verifies the build
   itself — its own run of the gate, its own smoke test, a read of the entry — rather than relaying
-  the builder's report. Gated acts (merge, close) stay with the human.
+  the builder's report. An agent merges a pull request only on a human's explicit direction, given
+  for that pull request or that named batch. Approval of one does not carry to the next. Without it,
+  stop at the open pull request. Closing stays the human's unless delegated: a separate rule.
 - **The concurrency protocol.** Two PRs each green alone can make the main line red when both merge
   — **file-disjoint is not meaning-disjoint**. So: when entries are built concurrently, each PR's
   body **names its shared surfaces**; the second of any concurrently built pair merges only after a
