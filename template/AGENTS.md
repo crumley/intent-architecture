@@ -49,7 +49,8 @@ The repo stands on four parallel trees; **`intent` governs the other three** (se
   asked. A later entry supersedes (never overwrites) the one it replaces. The build authors
   `design/`, `src/`, `test/`; it does **not** silently rewrite `intent/` — friction goes to the
   entry's `intent-feedback.md` for human review. An accepted intent-feedback item rides its **own
-  small intent-edit PR**, never a build PR — the human's merge is the adjudication — while the build
+  small intent-edit PR**, never a build PR — its merge, by the human or on the human's explicit
+  direction, is the adjudication, and merging a build PR settles none of its items — while the build
   proceeds on the item's stated assumption.
 
 ## Conventions

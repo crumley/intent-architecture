@@ -307,12 +307,13 @@ Then the Status lines (design edits), then everything else the notes ask for.
     its intent change merges, `_Disposition:_ adjudicated — …` as the older items have it. The
     scanner reads both.
   - **Settling.** When the intent change merges, the Status becomes
-    `adjudicated — <link> (<reviewer>'s ruling: <one line>)` — the merge is the adjudication act, so
-    the Status says adjudicated only after it. Name the reviewer; a repository whose history already
-    writes a role ("owner's ruling") keeps its own convention. Nothing else owns this flip: after
-    the merge, `scan intent --merged <#n,…>` (the changes you know merged — the tool asks no forge)
-    offers each ruled item awaiting one of them as a routine settling item with the Status edit, or
-    make the edit yourself in a small design change.
+    `adjudicated — <link> (<reviewer>'s ruling: <one line>)` — the merge, made by the human or on
+    the human's explicit direction, is the adjudication act, so the Status says adjudicated only
+    after it. Name the reviewer; a repository whose history already writes a role ("owner's ruling")
+    keeps its own convention. Nothing else owns this flip: after the merge,
+    `scan intent --merged <#n,…>` (the changes you know merged — the tool asks no forge) offers each
+    ruled item awaiting one of them as a routine settling item with the Status edit, or make the
+    edit yourself in a small design change.
 - **Intent edits ride their own change** — a branch and pull request that touches only `intent/`,
   never bundled into a build or design change. Group by coherent ruling (typically one change per
   design entry's accepted intent-feedback items).

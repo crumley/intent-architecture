@@ -179,18 +179,20 @@ are **optional** — add them when they fit; omit them for an intent-only repo.
   precisely) and a concrete proposed revision, and the build proceeds on a stated assumption,
   leaving the intent change for human review. Adjudication has a shape of its own: each accepted
   change is its **own small intent-edit PR**, never bundled into a build PR (kept separate it stays
-  reviewable and atomic, and a build PR cannot smuggle intent edits past review); the human's
-  **merge is the adjudication act** — auditable in history, not in chat — while the build proceeds
-  meanwhile on the item's stated assumption. Once settled, the item gets a **disposition** appended
-  (never rewriting its text): `adjudicated — <link to the intent change>` or
-  `declined — <one-line why>`; until then it is `pending` — and because the disposition lives in the
-  entry, the open queue is a grep over `design/*/` rather than a list anyone maintains by hand.
-  Because entries are numbered and kept, the _progression_ shows: the diff in `intent/` across
-  entries is the visible payoff. (An intent-only repo's entries are just the _how_; a built repo's
-  also carry Scope, and — when earned — `intent-feedback.md` and the build log.) Templates:
-  `design-entry`, `design-entry-intent-feedback`, `design-decision`. Intent feedback was once called
-  spec feedback (`spec-feedback.md`, `SF-NNN`): read the legacy spelling as the same thing, write
-  only the new one, and migrate a repo still on it per _Migrating a repo from spec feedback_ in
+  reviewable and atomic, and a build PR cannot smuggle intent edits past review); its **merge, made
+  by the human or on the human's explicit direction for that PR, is the adjudication act** — the
+  ruling is the human's, never the agent's, and auditable in history, not in chat; merging a build
+  PR settles none of the items it raised — while the build proceeds meanwhile on the item's stated
+  assumption. Once settled, the item gets a **disposition** appended (never rewriting its text):
+  `adjudicated — <link to the intent change>` or `declined — <one-line why>`; until then it is
+  `pending` — and because the disposition lives in the entry, the open queue is a grep over
+  `design/*/` rather than a list anyone maintains by hand. Because entries are numbered and kept,
+  the _progression_ shows: the diff in `intent/` across entries is the visible payoff. (An
+  intent-only repo's entries are just the _how_; a built repo's also carry Scope, and — when earned
+  — `intent-feedback.md` and the build log.) Templates: `design-entry`,
+  `design-entry-intent-feedback`, `design-decision`. Intent feedback was once called spec feedback
+  (`spec-feedback.md`, `SF-NNN`): read the legacy spelling as the same thing, write only the new
+  one, and migrate a repo still on it per _Migrating a repo from spec feedback_ in
   `references/structure.md` §6.
 - **The delivery shape for agent-built entries.** When entries are built by agents and gated by a
   human: **entry ↔ branch ↔ PR, one to one**, the PR body distilling the entry (scope, evidence,
