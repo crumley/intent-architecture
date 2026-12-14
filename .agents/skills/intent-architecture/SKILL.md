@@ -387,7 +387,8 @@ installed, say so and offer the install command rather than improvising a review
    question it asks the human, then **What** (the facts and the exact passages, no advocacy), **So
    what** (why it matters), and **Now what** (each proposed revision as an edit, what each choice
    leads to, and your recommendation, last). `validate` it and work through its advice.
-2. **Run** `serve` in the background, give the human the URL it prints, and wait for it to exit. The
+2. **Run** `serve` in the background, give the human the URL it prints, and loop on `wait`,
+   answering each question they ask in the page with `answer`, until it reports the decisions. The
    human rules on each item (accept, accept with changes, amend, revise, decline, defer), annotates
    any file or the agent's own text, and submits.
 3. **Carry out** the decisions: intent edits in their own change, never bundled with design or build

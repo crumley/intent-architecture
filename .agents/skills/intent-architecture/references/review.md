@@ -259,6 +259,14 @@ Exit codes: `0` — the decisions file is written (whole) · `3` — the human a
 decisions; their draft is kept beside the decisions path and restores on the next `serve` of the
 same `--out`) · `2` — bad arguments or an invalid packet · `1` — an unexpected failure.
 
+**Answer their questions while the page is open.** A question the human asks in the page (a
+`question` note, or asking the agent on an item) reaches you only while you listen. Once `serve` has
+printed its URL, loop on `wait --out <scratch>/decisions.json`: exit `10` hands you a question —
+answer it with `answer --out <scratch>/decisions.json --id <id> --text "…"`, then `wait` again — and
+exit `0` means the decisions are written. Without the loop the page tells the human no agent is
+listening, and their questions wait for your report. The markup skill's "Stay with them" step holds
+the exit codes, the question's JSON, how to run `wait` in your harness, and how to answer.
+
 ## 3. Carry out the decisions
 
 Read `<scratch>/decisions.json` (version 2; a version 1 file from an older page reads the same way,
@@ -313,7 +321,15 @@ Then the Status lines (design edits), then everything else the notes ask for.
     keeps its own convention. Nothing else owns this flip: after the merge,
     `scan intent --merged <#n,…>` (the changes you know merged — the tool asks no forge) offers each
     ruled item awaiting one of them as a routine settling item with the Status edit, or make the
-    edit yourself in a small design change.
+    edit yourself in a small design change. The scan writes a packet and changes no file. The merge
+    already ruled, so the edits are bookkeeping: apply each settling item's `nowWhat.edits` (each
+    `before` found exactly once) in that design change, then re-scan to confirm each item left the
+    queue.
+  - **A ruling before its intent change.** A ruling made outside a pass — in a build branch's
+    review, say — is written where the entry lives as soon as it is made, in the same form:
+    `pending — ruled by <reviewer> <date> (<where>), awaiting the intent edit: <ruling>`. The scan
+    finds a settling item only by the link its Status names, so add the intent change's link when
+    that change opens; a Status without one is never offered for settling.
 - **Intent edits ride their own change** — a branch and pull request that touches only `intent/`,
   never bundled into a build or design change. Group by coherent ruling (typically one change per
   design entry's accepted intent-feedback items).
@@ -349,7 +365,7 @@ Then the Status lines (design edits), then everything else the notes ask for.
 | Kind          | Do                                                                                                                             |
 | ------------- | ------------------------------------------------------------------------------------------------------------------------------ |
 | `comment`     | Weigh it; act if it implies a change, else answer it in your report.                                                           |
-| `question`    | Answer it — in your report, or as an item in the next packet when the answer needs a ruling.                                   |
+| `question`    | Its thread may hold your answer already; else answer it in your report, or as an item next pass when it needs a ruling.        |
 | `suggestion`  | Apply the replacement text where it was made (intent file → an intent change; design → a design change; code → a code change). |
 | `intent-here` | Add the stated intent to the slice that owns it, or strengthen that slice's passage; if the home is unclear, make it an item.  |
 | `mismatch`    | Make it an item next pass with both options — change the code, or revise the intent — unless the note already says which.      |
